@@ -54,10 +54,10 @@ DEB 的 SHA256 固定记录在 PKGBUILD 中，构建时会校验全部来源。
 
 ## 更新维护
 
-通过维护者本机 Codex 的定期任务，每天北京时间 10:00 检查官方 APT 索引。
-有新版或新构建时，更新配方、构建校验、提交 GitHub，等待 CI 成功后同步 AUR。
-无变化时不重复提交，也不发送日常通知。本机需要开机并运行 Codex；无需将个人
-SSH 私钥上传到 GitHub。GitHub Actions 对 push、PR 和手动触发执行 Arch 构建验证。
+通过 GitHub Actions 每天北京时间 10:00 检查官方 APT 索引，也可在 Actions 页面手动触发。
+有新版或新构建时，自动更新配方、构建校验、提交 GitHub 并同步 AUR；无变化时不重复提交。
+首次启用 AUR 自动发布需要将专用 AUR SSH 部署密钥保存为仓库 Secret `AUR_SSH_PRIVATE_KEY`。
+GitHub Actions 对 push、PR 和手动触发执行 Arch 构建验证。
 
 ```bash
 python3 scripts/update.py --check   # 只检查上游

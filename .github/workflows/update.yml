@@ -1,0 +1,118 @@
+name: Update official Perplexity package
+
+on:
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: perplexity-package-update
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    container: archlinux:base-devel
+    outputs:
+      changed: ${{ steps.update.outputs.changed }}
+      branch: ${{ steps.update.outputs.branch }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Install packaging tools and runtime dependencies
+        run: |
+          pacman -Syu --noconfirm --needed git python namcap desktop-file-utils sudo
+          useradd -m builder
+          bash -c 'source PKGBUILD; pacman -S --noconfirm --needed "${depends[@]}"'
+      - name: Check the official APT index and prepare an update branch
+        id: update
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          check=$(python3 scripts/update.py --check)
+          printf '%s\n' "$check"
+          changed=$(python3 -c 'import json,sys; print("true" if json.load(sys.stdin)["update_available"] else "false")' <<<"$check")
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
+          if [[ "$changed" != true ]]; then
+            echo 'branch=main' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          python3 scripts/update.py --apply
+          git diff --check
+          version=$(sed -n 's/^pkgver=//p' PKGBUILD)
+          build=$(sed -n 's/^_build=//p' PKGBUILD)
+          branch="automation/perplexity-${version}-build${build}-${GITHUB_RUN_ID}"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add PKGBUILD .SRCINFO
+          git commit -m "Update official Perplexity to ${version} build ${build}"
+          git push origin "HEAD:refs/heads/${branch}"
+          echo "branch=$branch" >> "$GITHUB_OUTPUT"
+
+  validate:
+    needs: prepare
+    if: needs.prepare.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    container: archlinux:base-devel
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare.outputs.branch }}
+          fetch-depth: 0
+      - name: Install packaging tools and runtime dependencies
+        run: |
+          pacman -Syu --noconfirm --needed git python namcap desktop-file-utils sudo
+          useradd -m builder
+          bash -c 'source PKGBUILD; pacman -S --noconfirm --needed "${depends[@]}"'
+          chown -R builder:builder "$GITHUB_WORKSPACE"
+      - name: Build and validate as an unprivileged user
+        run: sudo -u builder bash scripts/validate.sh
+
+  publish:
+    needs: [prepare, validate]
+    if: always() && needs.prepare.result == 'success' && (needs.validate.result == 'success' || needs.validate.result == 'skipped')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    container: archlinux:base-devel
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Install packaging tools
+        run: pacman -Syu --noconfirm --needed git namcap python
+      - name: Merge validated update and publish the AUR recipe
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UPDATE_BRANCH: ${{ needs.prepare.outputs.branch }}
+          CHANGED: ${{ needs.prepare.outputs.changed }}
+          AUR_SSH_PRIVATE_KEY: ${{ secrets.AUR_SSH_PRIVATE_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$CHANGED" == true ]]; then
+            git fetch origin main "refs/heads/${UPDATE_BRANCH}:refs/remotes/origin/${UPDATE_BRANCH}"
+            git switch main
+            git merge --ff-only origin/main
+            git merge --ff-only "origin/${UPDATE_BRANCH}"
+            git push origin main
+          fi
+          if [[ -z "$AUR_SSH_PRIVATE_KEY" ]]; then
+            echo 'AUR_SSH_PRIVATE_KEY is not configured; add a dedicated AUR deploy key as a repository secret.' >&2
+            exit 1
+          fi
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$AUR_SSH_PRIVATE_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' 'aur.archlinux.org ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEuBKrPzbawxA/k2g6NcyV5jmqwJ2s+zpgZGZ7tpLIcN' > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+          scripts/publish-aur.sh
