@@ -108,7 +108,7 @@ jobs:
           chmod 600 ~/.ssh/id_ed25519
           printf '%s\n' 'aur.archlinux.org ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEuBKrPzbawxA/k2g6NcyV5jmqwJ2s+zpgZGZ7tpLIcN' > ~/.ssh/known_hosts
           chmod 600 ~/.ssh/known_hosts
-          export GIT_SSH_COMMAND='ssh -o HostKeyAlgorithms=ssh-ed25519'
+          export GIT_SSH_COMMAND="ssh -o UserKnownHostsFile=$HOME/.ssh/known_hosts -o GlobalKnownHostsFile=/dev/null -o HostKeyAlgorithms=ssh-ed25519 -o StrictHostKeyChecking=yes"
           git ls-remote ssh://aur@aur.archlinux.org/perplexity-bin.git HEAD >/dev/null
           if [[ "$CHANGED" == true ]]; then
             git fetch origin main "refs/heads/${UPDATE_BRANCH}:refs/remotes/origin/${UPDATE_BRANCH}"
