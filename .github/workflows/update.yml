@@ -89,7 +89,7 @@ jobs:
           ref: main
           fetch-depth: 0
       - name: Install packaging tools
-        run: pacman -Syu --noconfirm --needed git namcap python
+        run: pacman -Syu --noconfirm --needed git namcap openssh python
       - name: Merge validated update and publish the AUR recipe
         env:
           GH_TOKEN: ${{ github.token }}
