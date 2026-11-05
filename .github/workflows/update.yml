@@ -99,13 +99,6 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [[ "$CHANGED" == true ]]; then
-            git fetch origin main "refs/heads/${UPDATE_BRANCH}:refs/remotes/origin/${UPDATE_BRANCH}"
-            git switch main
-            git merge --ff-only origin/main
-            git merge --ff-only "origin/${UPDATE_BRANCH}"
-            git push origin main
-          fi
           if [[ -z "$AUR_SSH_PRIVATE_KEY" ]]; then
             echo 'AUR_SSH_PRIVATE_KEY is not configured; add a dedicated AUR deploy key as a repository secret.' >&2
             exit 1
@@ -115,4 +108,12 @@ jobs:
           chmod 600 ~/.ssh/id_ed25519
           printf '%s\n' 'aur.archlinux.org ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEuBKrPzbawxA/k2g6NcyV5jmqwJ2s+zpgZGZ7tpLIcN' > ~/.ssh/known_hosts
           chmod 600 ~/.ssh/known_hosts
+          git ls-remote ssh://aur@aur.archlinux.org/perplexity-bin.git HEAD >/dev/null
+          if [[ "$CHANGED" == true ]]; then
+            git fetch origin main "refs/heads/${UPDATE_BRANCH}:refs/remotes/origin/${UPDATE_BRANCH}"
+            git switch main
+            git merge --ff-only origin/main
+            git merge --ff-only "origin/${UPDATE_BRANCH}"
+            git push origin main
+          fi
           scripts/publish-aur.sh
