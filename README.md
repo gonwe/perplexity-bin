@@ -1,4 +1,60 @@
-# Perplexity 官方 Linux 版 AUR 包
+# Perplexity for Arch Linux (AUR)
+
+[English](#perplexity-for-arch-linux-aur) | [简体中文](#简体中文)
+
+[AUR](https://aur.archlinux.org/packages/perplexity-bin) · [GitHub](https://github.com/gonwe/perplexity-bin)
+
+An unofficial Arch Linux/CachyOS packaging repository for Perplexity's upstream Linux DEB. Package: `perplexity-bin`; executable: `perplexity`; architecture: x86_64. The package retains upstream Electron, UI and native Linux backend. It is not affiliated with Perplexity and is not the old community web wrapper. Upstream software is proprietary; packaging scripts are licensed under 0BSD.
+
+## Installation
+
+```bash
+yay -S perplexity-bin
+# or: paru -S perplexity-bin
+
+# Build locally after reviewing PKGBUILD:
+git clone https://github.com/gonwe/perplexity-bin.git
+cd perplexity-bin
+makepkg -si
+```
+
+Conflicts with the older community package `perplexity`. This package does not automatically install Docker or NVIDIA tooling or enable services. Configure optional local model runtimes separately for Arch; the upstream Ubuntu install script does not apply.
+
+## Input and launch flags
+
+On Wayland with XWayland available, the launcher defaults to `--ozone-platform=x11` for Fcitx compatibility in some Electron/KDE setups. Chromium sandboxing remains enabled.
+
+Set one complete argument per line in `~/.config/perplexity-flags.conf`. Blank lines and comments are ignored; shell expressions are not executed. For native Wayland:
+
+```text
+--ozone-platform=wayland
+--enable-wayland-ime
+```
+
+Or run `perplexity --ozone-platform=wayland --enable-wayland-ime`.
+
+## Upstream and maintenance
+
+- [Official Linux installation information](https://www.perplexity.ai/en-GB/hub/products/portable-computer)
+- [Official APT package index](https://packages.perplexity.ai/deb/dists/stable/main/binary-amd64/Packages)
+- [Upstream announcement](https://www.perplexity.ai/hub/blog/introducing-portable-computer-for-local-first-ai)
+
+Initial version: 26.10.2, build 117519. Encode plus signs in download URLs as `%2B`. PKGBUILD pins SHA256 checksums. GitHub Actions checks upstream daily at 10:00 China time, updates recipes and validates builds, and can publish to AUR when the maintainer has configured the dedicated `AUR_SSH_PRIVATE_KEY` secret. Manual dispatch is also available.
+
+```bash
+python3 scripts/update.py --check
+python3 scripts/update.py --apply
+scripts/validate.sh
+scripts/publish-aur.sh
+```
+
+Publish only after reviewing and validating changes and successful CI. A new build of the same version increments pkgrel; a new version resets it to 1. Downgrades and unexpected checksum changes for identical upstream builds require manual review. SHA256 from the upstream HTTPS index is not an independent security audit or signature verification.
+
+The publication script syncs required recipe/source files to AUR and verifies remote .SRCINFO; it does not upgrade locally installed software. Namcap validation retains shared-library, permission and metadata checks; the documented upstream layout exceptions are detailed in the Chinese section.
+
+Initial verification covered package building, desktop entry, official login screen and Chinese input. Logged-in workflows and local model execution have not been verified.
+
+## 简体中文
 
 [AUR](https://aur.archlinux.org/packages/perplexity-bin) · [GitHub](https://github.com/gonwe/perplexity-bin)
 
