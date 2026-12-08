@@ -2,6 +2,8 @@
 
 [English](#perplexity-for-arch-linux-aur) | [简体中文](#简体中文)
 
+Maintainer: [gonwe](https://github.com/gonwe) · [Project standards](https://github.com/gonwe/gonwe/blob/main/PROJECT_STANDARDS.md)
+
 [AUR](https://aur.archlinux.org/packages/perplexity-bin) · [GitHub](https://github.com/gonwe/perplexity-bin)
 
 An unofficial Arch Linux/CachyOS packaging repository for Perplexity's upstream Linux DEB. Package: `perplexity-bin`; executable: `perplexity`; architecture: x86_64. The package retains upstream Electron, UI and native Linux backend. It is not affiliated with Perplexity and is not the old community web wrapper. Upstream software is proprietary; packaging scripts are licensed under 0BSD.
