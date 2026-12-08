@@ -28,7 +28,8 @@ while IFS= read -r package; do
 done < <(makepkg --packagelist)
 
 desktop-file-validate pkg/perplexity-bin/usr/share/applications/perplexity.desktop
-test -x pkg/perplexity-bin/opt/Perplexity/resources/native/bin/perplexity
+# Check the executable used by the launcher, not a version-specific vendor helper.
+test -x pkg/perplexity-bin/opt/Perplexity/perplexity
 test -x pkg/perplexity-bin/usr/bin/perplexity
 test ! -e pkg/perplexity-bin/lib/systemd/system/perplexity-local-runtime-setup.service
 test ! -e pkg/perplexity-bin/usr/lib/systemd/system/perplexity-local-runtime-setup.service

@@ -45,7 +45,16 @@ jobs:
             echo 'branch=main' >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          python3 scripts/update.py --apply
+          # makepkg refuses to run as root. Keep the checkout and Git operations
+          # under the runner user; give builder only the files needed to update.
+          staging_dir=$(mktemp -d)
+          trap 'rm -rf "$staging_dir"' EXIT
+          install -d -o builder -g builder -m 0700 "$staging_dir" "$staging_dir/scripts"
+          install -o builder -g builder -m 0644 PKGBUILD "$staging_dir/PKGBUILD"
+          install -o builder -g builder -m 0644 scripts/update.py "$staging_dir/scripts/update.py"
+          sudo -H -u builder -- python3 "$staging_dir/scripts/update.py" --apply
+          install -m 0644 "$staging_dir/PKGBUILD" PKGBUILD
+          install -m 0644 "$staging_dir/.SRCINFO" .SRCINFO
           git diff --check
           version=$(sed -n 's/^pkgver=//p' PKGBUILD)
           build=$(sed -n 's/^_build=//p' PKGBUILD)
