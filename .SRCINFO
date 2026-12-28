@@ -1,7 +1,7 @@
 pkgbase = perplexity-bin
 	pkgdesc = Perplexity desktop app for Linux (unofficial Arch package)
-	pkgver = 26.11.3
-	pkgrel = 2
+	pkgver = 26.12.2
+	pkgrel = 1
 	url = https://www.perplexity.ai/hub/products/portable-computer
 	arch = x86_64
 	license = LicenseRef-Proprietary
@@ -49,10 +49,10 @@ pkgbase = perplexity-bin
 	conflicts = perplexity
 	options = !strip
 	options = !debug
-	source = perplexity-26.11.3-191557-amd64.deb::https://packages.perplexity.ai/deb/pool/main/p/perplexity/perplexity_26.11.3%2Bbuild191557_amd64.deb
+	source = perplexity-26.12.2-26-amd64.deb::https://packages.perplexity.ai/deb/pool/main/p/perplexity/perplexity_26.12.2%2Bbuild26_amd64.deb
 	source = perplexity.sh
 	source = LICENSE.upstream
-	sha256sums = 5a01413bc12a0c2fc4db95f025995bd31e2e0fb6289ed2cd98808e34cc8b67ab
+	sha256sums = 2d02849fc03fc0e2c332417a31f3d5fba9f2d1078457e48a41999396d4e17884
 	sha256sums = 22691a4a1e35211bf91be48da130b577a8a7bac86d4f239f112d478d6130ebef
 	sha256sums = 12926a494164a833b0f62bffa2dd400eb27b63edb3ae230957d7816e099d439e
 
