@@ -1,8 +1,7 @@
 name: Update community Perplexity package
 
 on:
-  schedule:
-    - cron: '0 2 * * *'
+  # Maintenance ended; no scheduled updates or publications.
   workflow_dispatch:
 
 permissions:
@@ -14,6 +13,8 @@ concurrency:
 
 jobs:
   prepare:
+    # Retain the historical workflow without allowing new update runs.
+    if: ${{ false }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     container: archlinux:base-devel
