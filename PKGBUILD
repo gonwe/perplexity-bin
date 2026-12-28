@@ -2,7 +2,7 @@
 
 pkgname=perplexity-bin
 pkgver=26.11.3
-pkgrel=1
+pkgrel=2
 _build=191557
 _sha256=5a01413bc12a0c2fc4db95f025995bd31e2e0fb6289ed2cd98808e34cc8b67ab
 pkgdesc='Official Perplexity desktop app and Portable Computer for Linux'
@@ -10,7 +10,7 @@ arch=('x86_64')
 url='https://www.perplexity.ai/hub/products/portable-computer'
 license=('LicenseRef-Proprietary')
 depends=('alsa-lib' 'at-spi2-core' 'bash' 'bubblewrap' 'cairo' 'dbus' 'expat'
-         'gcc-libs' 'glib2' 'glibc' 'gtk3' 'hicolor-icon-theme' 'libcups'
+         'libgcc' 'libstdc++' 'glib2' 'glibc' 'gtk3' 'hicolor-icon-theme' 'libcups'
          'libdrm' 'libnotify' 'libsecret' 'libx11' 'libxcb' 'libxcomposite'
          'libxdamage' 'libxext' 'libxfixes' 'libxkbcommon' 'libxrandr'
          'libxss' 'libxtst' 'mesa' 'nspr' 'nss' 'pango' 'psmisc'
