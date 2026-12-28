@@ -1,12 +1,22 @@
-# Perplexity for Arch Linux (AUR)
+# Perplexity on Arch Linux (unofficial AUR packaging)
 
-[English](#perplexity-for-arch-linux-aur) | [简体中文](#简体中文)
+[English](#perplexity-on-arch-linux-unofficial-aur-packaging) | [简体中文](#简体中文)
 
 Maintainer: [gonwe](https://github.com/gonwe) · [Project standards](https://github.com/gonwe/gonwe/blob/main/PROJECT_STANDARDS.md)
 
 [AUR](https://aur.archlinux.org/packages/perplexity-bin) · [GitHub](https://github.com/gonwe/perplexity-bin)
 
-An unofficial Arch Linux/CachyOS packaging repository for Perplexity's upstream Linux DEB. Package: `perplexity-bin`; executable: `perplexity`; architecture: x86_64. The package retains upstream Electron, UI and native Linux backend. It is not affiliated with Perplexity and is not the old community web wrapper. Upstream software is proprietary; packaging scripts are licensed under 0BSD.
+An independent, community-maintained Arch Linux/CachyOS packaging repository for Perplexity's upstream Linux DEB. Package: `perplexity-bin`; executable: `perplexity`; architecture: x86_64. It is not the old community web wrapper.
+
+> **Unofficial project:** Not affiliated with, endorsed by, or sponsored by Perplexity AI, Inc. Arch Linux packaging and support are provided by the community, not by Perplexity.
+
+## Upstream license and trademarks
+
+Perplexity and its associated names and marks belong to Perplexity AI, Inc. or their respective rights holders. The name identifies the upstream application, not the publisher of this AUR package.
+
+This repository and AUR publish packaging recipes and scripts only. The build downloads the vendor's proprietary DEB directly from its server and adapts installation metadata and integration for Arch Linux. No upstream application binaries or prebuilt installation packages are distributed by this project. The repository's 0BSD license applies only to our packaging and scripts, not the upstream application, third-party components, or trademarks.
+
+Review the applicable [Perplexity Terms of Service](https://www.perplexity.ai/hub/legal/terms-of-service), particularly sections 5 and 6, and [upstream installation instructions](https://www.perplexity.ai/en-GB/hub/products/portable-computer). No separate license explicitly authorizing this third-party packaging has been identified. These notices do not grant permission or establish that the packaging is authorized. Written permission should be sought from the rights holder before further publication if required by applicable terms or law. See [LICENSE.upstream](LICENSE.upstream).
 
 ## Installation
 
@@ -63,9 +73,17 @@ Initial verification covered package building, desktop entry, official login scr
 将 Perplexity 官方 Linux DEB 转换为 Arch Linux / CachyOS 软件包。包名是
 `perplexity-bin`，启动命令为 `perplexity`，支持 x86_64。
 
-应用来自 Perplexity 官方软件源，保留官方 Electron、界面和 Linux 原生后端。
-本仓库仅维护打包脚本，不代表 Perplexity 官方，也不是旧的社区网页封装版。
-软件本体采用上游专有条款，打包脚本采用 0BSD。
+本项目由社区独立维护，并非旧的社区网页封装版。
+
+> **非官方项目：** 与 Perplexity AI, Inc. 不存在隶属、背书或赞助关系。Arch Linux 的打包和支持由社区提供，而非 Perplexity 官方。
+
+### 上游许可与商标
+
+Perplexity 及其相关名称和商标归 Perplexity AI, Inc. 或相应权利人所有；软件包名称仅用于识别上游应用，不表示 AUR 包的发布者为 Perplexity 官方。
+
+本仓库和 AUR 仅发布打包配方及脚本，构建时直接从上游服务器下载专有 DEB，并针对 Arch Linux 调整安装元数据和集成方式。本项目不托管或分发上游应用二进制文件及预编译安装包。仓库的 0BSD 许可证仅适用于本项目的配方与脚本，不适用于上游应用、第三方组件或商标。
+
+使用前请阅读适用的 [Perplexity 服务条款](https://www.perplexity.ai/hub/legal/terms-of-service)（尤其是第 5、6 节）以及[上游安装说明](https://www.perplexity.ai/en-GB/hub/products/portable-computer)。目前未找到明确授权此类第三方打包的独立许可。上述声明不授予任何权利，也不代表打包已获授权；如适用条款或法律要求，应在进一步发布前取得权利人的书面许可。参见 [LICENSE.upstream](LICENSE.upstream)。
 
 ## 安装
 

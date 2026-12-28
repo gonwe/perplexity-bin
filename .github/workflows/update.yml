@@ -1,4 +1,4 @@
-name: Update official Perplexity package
+name: Update community Perplexity package
 
 on:
   schedule:
@@ -62,7 +62,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add PKGBUILD .SRCINFO
-          git commit -m "Update official Perplexity to ${version} build ${build}"
+          git commit -m "Update Perplexity AUR recipe to ${version} build ${build}"
           git push origin "HEAD:refs/heads/${branch}"
           echo "branch=$branch" >> "$GITHUB_OUTPUT"
 
@@ -139,7 +139,7 @@ jobs:
             version=$(sed -n 's/^pkgver=//p' PKGBUILD)
             revision=$(sed -n 's/^pkgrel=//p' PKGBUILD)
             git -C "$staging_dir/aur" -c user.name=gonwex -c user.email=gonwe@qq.com \
-              commit -m "Update official Perplexity to ${version}-${revision}"
+              commit -m "Update Perplexity AUR recipe to ${version}-${revision}"
             git -C "$staging_dir/aur" push origin HEAD:master
           fi
           git -C "$staging_dir/aur" fetch origin master

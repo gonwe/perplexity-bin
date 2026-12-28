@@ -21,7 +21,7 @@ fi
 version=$(sed -n 's/^pkgver=//p' PKGBUILD)
 revision=$(sed -n 's/^pkgrel=//p' PKGBUILD)
 git -C "$staging_dir/aur" -c user.name=gonwex -c user.email=gonwe@qq.com \
-  commit -m "Update official Perplexity to ${version}-${revision}"
+  commit -m "Update Perplexity AUR recipe to ${version}-${revision}"
 git -C "$staging_dir/aur" push origin HEAD:master
 git -C "$staging_dir/aur" fetch origin master
 test "$(git -C "$staging_dir/aur" rev-parse HEAD)" = \
