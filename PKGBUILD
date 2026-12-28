@@ -36,7 +36,7 @@ package() {
     error 'Expected exactly one Debian data.tar.* payload'
     return 1
   fi
-  bsdtar -xf "${payloads[0]}" -C "${pkgdir}"
+  bsdtar --no-same-owner -xf "${payloads[0]}" -C "${pkgdir}"
 
   # Debian's postinst enables an Ubuntu-only Docker/NVIDIA installer. Arch
   # manages these optional dependencies separately; do not install that unit.
