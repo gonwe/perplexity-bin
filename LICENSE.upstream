@@ -1,14 +1,23 @@
-Perplexity is proprietary software, copyright Perplexity AI.
+Upstream software notice (not a license grant)
 
-This package downloads the unmodified Linux application from the vendor's
-public repository at https://packages.perplexity.ai/deb/.
-The vendor's Debian metadata identifies the application license as "unknown"
-and does not include a separate application license. No application license
-or redistribution rights are granted by this packaging project.
+Perplexity is proprietary software. Perplexity and its associated names and
+marks belong to Perplexity AI, Inc. or their respective rights holders.
+This is an independent, community-maintained Arch Linux packaging project.
+It is not affiliated with, endorsed by, or sponsored by Perplexity AI, Inc.
 
-Consult the vendor's terms at:
+The recipe downloads the vendor's Debian package directly from
+https://packages.perplexity.ai/deb/ and adapts installation metadata and
+integration for Arch Linux. This project does not host or distribute
+prebuilt application packages, and does not grant rights to modify,
+redistribute, or use the upstream software or trademarks.
+
+The vendor's Debian metadata previously listed the application license as
+"unknown"; no separate application license authorizing this packaging has
+been identified. Review the applicable vendor terms before use:
 https://www.perplexity.ai/hub/legal/terms-of-service
+See particularly sections 5 (license and restrictions) and 6 (ownership).
 
 Bundled Electron, Chromium, and native dependencies retain their respective
 licenses. The upstream license files are preserved in /opt/Perplexity.
-The 0BSD LICENSE in this repository covers only our packaging and scripts.
+The 0BSD LICENSE in this repository covers only our packaging and scripts,
+not the proprietary application, bundled third-party code, or trademarks.

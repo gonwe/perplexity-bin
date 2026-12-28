@@ -5,7 +5,7 @@ pkgver=26.11.3
 pkgrel=2
 _build=191557
 _sha256=5a01413bc12a0c2fc4db95f025995bd31e2e0fb6289ed2cd98808e34cc8b67ab
-pkgdesc='Official Perplexity desktop app and Portable Computer for Linux'
+pkgdesc='Perplexity desktop app for Linux (unofficial Arch package)'
 arch=('x86_64')
 url='https://www.perplexity.ai/hub/products/portable-computer'
 license=('LicenseRef-Proprietary')
@@ -27,7 +27,7 @@ source=("perplexity-${pkgver}-${_build}-amd64.deb::https://packages.perplexity.a
         'LICENSE.upstream')
 sha256sums=("${_sha256}"
             '22691a4a1e35211bf91be48da130b577a8a7bac86d4f239f112d478d6130ebef'
-            '7b1ee6559351f65e1ff609b329b3c5023d4e293b1044003995fe05b8f4831e04')
+            '12926a494164a833b0f62bffa2dd400eb27b63edb3ae230957d7816e099d439e')
 
 package() {
   bsdtar -xf "${srcdir}/data.tar.xz" -C "${pkgdir}"
@@ -40,7 +40,7 @@ package() {
   install -Dm755 "${srcdir}/perplexity.sh" "${pkgdir}/usr/bin/perplexity"
   sed -i 's|^Exec=.*|Exec=perplexity %U|' \
     "${pkgdir}/usr/share/applications/perplexity.desktop"
-  sed -i 's|^Comment=.*|Comment=Official Perplexity desktop app and Portable Computer|' \
+  sed -i 's|^Comment=.*|Comment=Perplexity desktop app (unofficial Arch package)|' \
     "${pkgdir}/usr/share/applications/perplexity.desktop"
 
   # Arch supports unprivileged user namespaces; keep Chromium's sandbox on.
