@@ -1,10 +1,10 @@
 # Maintainer: gonwex <gonwe at qq dot com>
 
 pkgname=perplexity-bin
-pkgver=26.11.3
-pkgrel=2
-_build=191557
-_sha256=5a01413bc12a0c2fc4db95f025995bd31e2e0fb6289ed2cd98808e34cc8b67ab
+pkgver=26.12.2
+pkgrel=1
+_build=26
+_sha256=2d02849fc03fc0e2c332417a31f3d5fba9f2d1078457e48a41999396d4e17884
 pkgdesc='Perplexity desktop app for Linux (unofficial Arch package)'
 arch=('x86_64')
 url='https://www.perplexity.ai/hub/products/portable-computer'
@@ -30,7 +30,13 @@ sha256sums=("${_sha256}"
             '12926a494164a833b0f62bffa2dd400eb27b63edb3ae230957d7816e099d439e')
 
 package() {
-  bsdtar -xf "${srcdir}/data.tar.xz" -C "${pkgdir}"
+  # Debian payloads can use xz, zstd, or other libarchive-supported compression.
+  local -a payloads=("${srcdir}"/data.tar.*)
+  if (( ${#payloads[@]} != 1 )) || [[ ! -f "${payloads[0]}" ]]; then
+    error 'Expected exactly one Debian data.tar.* payload'
+    return 1
+  fi
+  bsdtar -xf "${payloads[0]}" -C "${pkgdir}"
 
   # Debian's postinst enables an Ubuntu-only Docker/NVIDIA installer. Arch
   # manages these optional dependencies separately; do not install that unit.
@@ -45,11 +51,16 @@ package() {
 
   # Arch supports unprivileged user namespaces; keep Chromium's sandbox on.
   chmod 755 "${pkgdir}/opt/Perplexity/chrome-sandbox"
-  chmod 644 "${pkgdir}/opt/Perplexity/LICENSE.electron.txt" \
+  # Electron's MIT license was renamed from LICENSE.electron.txt to LICENSE.
+  local electron_license=LICENSE.electron.txt
+  if [[ ! -f "${pkgdir}/opt/Perplexity/${electron_license}" ]]; then
+    electron_license=LICENSE
+  fi
+  chmod 644 "${pkgdir}/opt/Perplexity/${electron_license}" \
     "${pkgdir}/opt/Perplexity/LICENSES.chromium.html"
   install -Dm644 "${srcdir}/LICENSE.upstream" \
     "${pkgdir}/usr/share/licenses/${pkgname}/README"
-  ln -s /opt/Perplexity/LICENSE.electron.txt \
+  ln -s "/opt/Perplexity/${electron_license}" \
     "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE.electron.txt"
   ln -s /opt/Perplexity/LICENSES.chromium.html \
     "${pkgdir}/usr/share/licenses/${pkgname}/LICENSES.chromium.html"
